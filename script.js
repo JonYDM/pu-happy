@@ -159,11 +159,24 @@ if (MOODS.length > 1) {
   markMood(0);
 }
 
-/* ---------- Inicio de sesión en Spotify ---------- */
-// Abre el login de Spotify en otra pestaña. Al volver, se recarga el reproductor
-// para que detecte la sesión (canciones completas y sin el aviso "Obtener Spotify").
+/* ---------- Inicio de sesión / abrir en Spotify ---------- */
+// Escritorio: abre el login de Spotify en otra pestaña y, al volver, recarga el reproductor
+// para que detecte la sesión.
+// Celular: el enlace de login lo intercepta la app de Spotify (Android/iOS), así que el navegador
+// nunca recibe la sesión y el embed seguiría en "Muestra". Ahí se ofrece abrir la playlist en la app.
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let waitingLogin = false;
-$("loginBtn").addEventListener("click", () => {
+const loginBtn = $("loginBtn");
+if (isMobile) {
+  loginBtn.textContent = "Abrir en Spotify";
+  const note = document.querySelector(".loginnote");
+  if (note) note.textContent = "Para escuchar completo, ábrela en la app de Spotify.";
+}
+loginBtn.addEventListener("click", () => {
+  if (isMobile) {
+    window.open(`https://open.spotify.com/playlist/${MOODS[currentMood].playlist}`, "_blank", "noopener");
+    return;
+  }
   waitingLogin = true;
   window.open("https://accounts.spotify.com/login?continue=" + encodeURIComponent("https://open.spotify.com/"), "_blank", "noopener");
 });
@@ -173,7 +186,6 @@ document.addEventListener("visibilitychange", () => {
   const f = dock.querySelector("iframe");
   if (f) f.src = f.src;
 });
-
 $("dockToggle").addEventListener("click", e => {
   const open = dock.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", open);
