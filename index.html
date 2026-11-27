@@ -58,20 +58,6 @@
 
     <p class="book-hint" id="bookHint" hidden>toca el librito para cerrarlo</p>
     <p class="hero-sub" id="heroSub">psst… Pu te dejó algo ✿</p>
-    <a href="#galeria" class="scroll-hint" id="hint" hidden aria-label="Desliza hacia abajo">
-      <svg class="tail" viewBox="0 0 40 62" width="22" height="34" aria-hidden="true">
-        <!-- cola de gato que ondula -->
-        <path fill="none" stroke="#f0a35a" stroke-width="8" stroke-linecap="round">
-          <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
-            values="M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58;M20 4 C 34 15, 6 24, 20 35 S 32 49, 18 58;M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58"/>
-        </path>
-        <path fill="none" stroke="#d9822b" stroke-width="8" stroke-dasharray="3 9" stroke-dashoffset="2">
-          <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
-            values="M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58;M20 4 C 34 15, 6 24, 20 35 S 32 49, 18 58;M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58"/>
-        </path>
-      </svg>
-      <span>desliza</span>
-    </a>
   </header>
 
   <main id="content">
@@ -143,6 +129,16 @@
   <!-- Reproductor flotante -->
   <div class="dock" id="dock" hidden>
     <button class="catbtn" id="dockToggle" aria-expanded="false" aria-label="Mostrar u ocultar canciones">
+      <svg class="cattail" viewBox="0 0 30 48" width="30" height="48" aria-hidden="true">
+        <path fill="none" stroke="#f0a35a" stroke-width="6.5" stroke-linecap="round">
+          <animate attributeName="d" dur="1.7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M27 46 C 20 36, 5 40, 8 26 S 20 16, 13 5;M27 46 C 23 32, 7 34, 11 24 S 3 14, 17 5;M27 46 C 20 36, 5 40, 8 26 S 20 16, 13 5"/>
+        </path>
+        <path fill="none" stroke="#d9822b" stroke-width="6.5" stroke-dasharray="3 8" stroke-dashoffset="2">
+          <animate attributeName="d" dur="1.7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M27 46 C 20 36, 5 40, 8 26 S 20 16, 13 5;M27 46 C 23 32, 7 34, 11 24 S 3 14, 17 5;M27 46 C 20 36, 5 40, 8 26 S 20 16, 13 5"/>
+        </path>
+      </svg>
       <svg viewBox="0 0 60 36" width="66" height="40" aria-hidden="true">
         <!-- orejas (se levantan al abrir) -->
         <g class="ear l"><polygon points="7,24 9,2 27,15" fill="#f0a35a" stroke="#c9792f" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,19 13,9 21,15" fill="#ffb8d1"/></g>

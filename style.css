@@ -52,8 +52,6 @@ h1{
 }
 .arch img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .hero-sub{font-family:var(--hand);font-size:1.7rem;color:var(--pink-deep)}
-.scroll-hint{font-family:var(--hand);font-size:1.4rem;color:var(--pink-deep);text-decoration:none}
-.scroll-hint span{display:inline-block;animation:bob 1.4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px) rotate(-1deg)}}
 @keyframes bob{50%{transform:translateY(5px)}}
 
@@ -259,11 +257,9 @@ h2::after{content:" ✿";color:var(--pink-deep);font-size:.6em;vertical-align:.2
 .catbtn[aria-expanded="true"] .eye{transform:scaleY(1);animation:blink 4s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 
-/* ===== Cola que ondula (desliza) ===== */
-.scroll-hint{display:inline-flex;flex-direction:column-reverse;align-items:center;gap:0;line-height:1}
-.scroll-hint[hidden]{display:none}
-.scroll-hint span{animation:none;font-size:1.25rem;margin-bottom:-2px}
-.scroll-hint svg{overflow:visible}
+/* ===== Cola del gatito (junto a la cabeza) ===== */
+.cattail{position:absolute;left:-24px;bottom:-6px;overflow:visible;pointer-events:none}
+
 /* ===== Librito de bienvenida ===== */
 .book-wrap{
   --W:clamp(160px,44vw,300px);

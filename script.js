@@ -125,7 +125,6 @@ function toggleBook() {
 
   setTimeout(() => {
     document.body.classList.remove("locked");
-    $("hint").hidden = false;
     $("dock").hidden = false;
   }, 1300);
 }
