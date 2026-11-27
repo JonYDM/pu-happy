@@ -180,7 +180,7 @@ $("dockToggle").addEventListener("click", e => {
 });
 
 window.onSpotifyIframeApiReady = IFrameAPI => {
-  IFrameAPI.createController($("spotify"), { uri: uri(0), width: "100%", height: 352 }, ctrl => {
+  IFrameAPI.createController($("spotify"), { uri: uri(0), width: "100%", height: 80 }, ctrl => {
     controller = ctrl;
     ctrl.addListener("playback_update", e => {
       const d = e.data || {};
