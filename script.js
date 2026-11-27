@@ -150,8 +150,6 @@ let waitingLogin = false;
 const loginBtn = $("loginBtn");
 if (isMobile) {
   loginBtn.textContent = "Abrir en Spotify";
-  const note = document.querySelector(".loginnote");
-  if (note) note.textContent = "Para escuchar completo, ábrela en la app de Spotify.";
 }
 loginBtn.addEventListener("click", () => {
   if (isMobile) {
