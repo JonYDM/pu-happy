@@ -132,7 +132,6 @@ h2 em{color:var(--pink-deep)}
 .label::before,.label::after{content:"";position:absolute;top:-1px;width:14px;height:14px;background:var(--pink-deep);border-radius:50%}
 .label::before{left:14px}.label::after{display:none}
 .msg{font-size:clamp(1.4rem,5vw,2rem);font-style:italic;line-height:1.35}
-.sig{font-family:var(--hand);font-size:1.8rem;color:var(--pink-deep);margin-top:14px;text-align:right}
 /* post-it */
 .postit{
   position:relative;z-index:3;width:min(220px,66vw);padding:26px 16px 20px;cursor:pointer;
