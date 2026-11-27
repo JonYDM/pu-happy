@@ -1,9 +1,9 @@
-﻿/* Service worker de Pu.
+/* Service worker de Pu.
    - La app (HTML, CSS, JS, fotos, Ã­conos) se guarda al instalar y abre desde cachÃ©.
    - Se actualiza en segundo plano: sube VERSION cuando cambies algo.
    - Spotify NO se guarda: es un iframe de otro dominio y necesita internet. */
 
-const VERSION = "pu-v3";
+const VERSION = "pu-v4";
 const FONT_CACHE = "pu-fonts-v1";
 
 const PRECACHE = [

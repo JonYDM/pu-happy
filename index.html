@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Gochi+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
@@ -56,6 +56,7 @@
       </div>
     </div>
 
+    <p class="book-hint" id="bookHint" hidden>toca el librito para cerrarlo</p>
     <p class="hero-sub" id="heroSub">psst… Pu te dejó algo ✿</p>
     <a href="#galeria" class="scroll-hint" id="hint" hidden aria-label="Desliza hacia abajo">
       <svg class="tail" viewBox="0 0 40 62" width="22" height="34" aria-hidden="true">
@@ -123,11 +124,11 @@
   <!-- MENSAJE -->
   <section class="section sky" id="sky">
     <div class="stars" id="stars" aria-hidden="true"></div>
+    <button class="postit" id="postit" type="button"><span>¡toca el cielo!</span><small>hay estrellitas ✦</small></button>
     <div class="label stitched">
       <p class="msg">Eres tan radiante como una estrellita, por eso Pu y yo no podemos dejar de verte.</p>
       <p class="sig">— y Pu ✦</p>
     </div>
-    <p class="fine">Toca el cielo para hacer aparecer estrellitas ✦</p>
 
     <div class="install" id="install" hidden>
       <button class="install-btn" id="installBtn" hidden>Guardar a Pu en mi pantalla de inicio 🐾</button>

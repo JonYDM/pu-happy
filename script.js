@@ -100,16 +100,20 @@ function burst(x, y, n = 8) {
   }
 }
 
-/* ---------- Apertura del librito ---------- */
+/* ---------- Librito: se abre y se cierra ---------- */
 const openBtn = $("open");
 const bookWrap = $("bookWrap");
+let firstOpen = true;
 if (HER_NAME) $("herName").textContent = ", " + HER_NAME;
 
-function openBook() {
-  if (bookWrap.classList.contains("open")) return;
-  bookWrap.classList.add("open");
-  openBtn.setAttribute("aria-label", "Librito abierto");
-  $("heroSub").hidden = true;
+function toggleBook() {
+  const opening = !bookWrap.classList.contains("open");
+  bookWrap.classList.toggle("open", opening);
+  openBtn.setAttribute("aria-label", opening ? "Cerrar el librito" : "Abrir el librito de Pu");
+  $("bookHint").hidden = !opening;
+  $("heroSub").hidden = opening || firstOpen;
+  if (!opening || !firstOpen) return;
+  firstOpen = false;
 
   setTimeout(() => {
     const r = openBtn.getBoundingClientRect();
@@ -125,11 +129,10 @@ function openBook() {
     $("dock").hidden = false;
   }, 1300);
 }
-openBtn.addEventListener("click", openBook);
+openBtn.addEventListener("click", toggleBook);
 openBtn.addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBook(); }
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleBook(); }
 });
-
 /* ---------- Spotify (reproductor flotante) ---------- */
 const moodsEl = $("moods");
 const dock = $("dock");
@@ -252,9 +255,21 @@ for (let i = 0; i < 24; i++) {
   s.style.animationDuration = 2 + Math.random() * 3 + "s";
   stars.appendChild(s);
 }
-sky.addEventListener("pointerdown", e => {
-  if (e.target.closest(".label")) return;
+// "click" (no "pointerdown") para que hacer scroll con el dedo no dispare estrellitas
+sky.addEventListener("click", e => {
+  if (e.target.closest(".label") || e.target.closest(".postit") || e.target.closest(".install")) return;
   burst(e.clientX, e.clientY, 6);
+});
+
+// Post-it: lluvia de estrellitas por todo el cielo
+$("postit").addEventListener("click", () => {
+  const r = sky.getBoundingClientRect();
+  const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => {
+      burst(r.left + Math.random() * r.width, top + Math.random() * Math.max(bottom - top, 40), 5);
+    }, i * 90);
+  }
 });
 
 /* ---------- Rendimiento: pausar animaciones de lo que no se ve ---------- */
