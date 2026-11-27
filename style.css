@@ -337,10 +337,6 @@ h2::after{content:" ✿";color:var(--pink-deep);font-size:.6em;vertical-align:.2
 .cap{display:block;height:2.6em;line-height:2.6em;text-align:center;font-family:var(--hand);font-size:1.45em;color:#6b4a3a}
 
 /* ===== PWA: instalación y avisos ===== */
-.install{position:relative;z-index:2;text-align:center}
-.install[hidden],.install [hidden]{display:none}
-.install-btn{padding:12px 22px;border-radius:999px;background:var(--pink-deep);color:#fff;font-family:var(--hand);font-size:1.4rem;box-shadow:0 8px 18px rgba(232,103,143,.5);border:2px dashed #fff}
-.install-ios{max-width:300px;margin:0 auto;padding:12px 16px;border-radius:16px;background:#fff;font-family:var(--hand);font-size:1.25rem;line-height:1.2;box-shadow:0 6px 14px rgba(90,52,70,.25)}
 .offnote,.loginnote{font-family:var(--hand);font-size:1.1rem;line-height:1.1;margin-top:8px;text-align:center}
 .offnote[hidden]{display:none}
 .loginbtn{padding:4px 12px;border-radius:999px;background:#fff;color:var(--pink-deep);border:2px solid var(--pink-deep);font-family:var(--hand);font-size:1.05rem;line-height:1.1;white-space:nowrap}

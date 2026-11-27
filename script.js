@@ -20,26 +20,8 @@ const BPM = 104;
 const root = document.documentElement;
 const $ = id => document.getElementById(id);
 
-/* ---------- PWA: service worker, instalación y modo sin internet ---------- */
+/* ---------- PWA: service worker y modo sin internet ---------- */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-let installEvt = null;
-if (!standalone) {
-  if (isIOS) { $("install").hidden = false; $("installIos").hidden = false; }
-  addEventListener("beforeinstallprompt", e => {
-    e.preventDefault(); installEvt = e;
-    $("install").hidden = false; $("installBtn").hidden = false;
-  });
-  $("installBtn").addEventListener("click", async () => {
-    if (!installEvt) return;
-    installEvt.prompt(); await installEvt.userChoice;
-    installEvt = null; $("install").hidden = true;
-  });
-}
-addEventListener("appinstalled", () => { $("install").hidden = true; });
-
 function syncOnline() { $("offnote").hidden = navigator.onLine; }
 addEventListener("online", syncOnline); addEventListener("offline", syncOnline);
 syncOnline();
@@ -268,7 +250,7 @@ for (let i = 0; i < 24; i++) {
 }
 // "click" (no "pointerdown") para que hacer scroll con el dedo no dispare estrellitas
 sky.addEventListener("click", e => {
-  if (e.target.closest(".label") || e.target.closest(".postit") || e.target.closest(".install")) return;
+  if (e.target.closest(".label") || e.target.closest(".postit")) return;
   burst(e.clientX, e.clientY, 6);
 });
 
