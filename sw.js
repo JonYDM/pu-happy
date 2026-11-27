@@ -3,7 +3,7 @@
    - Se actualiza en segundo plano: sube VERSION cuando cambies algo.
    - Spotify NO se guarda: es un iframe de otro dominio y necesita internet. */
 
-const VERSION = "pu-v13";
+const VERSION = "pu-v14";
 const FONT_CACHE = "pu-fonts-v1";
 
 const PRECACHE = [
