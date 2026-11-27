@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pu 🐾 un regalito para ti</title>
+  <meta name="theme-color" content="#ffd6e4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pu">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Bolita de estambre que rueda con el scroll -->
+  <div class="glow" id="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="decor" id="decor" aria-hidden="true"></div>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="yarn" id="yarn" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="kicker">una pequeña costura digital</p>
+
+    <div class="book-wrap" id="bookWrap">
+      <div class="book" id="open" role="button" tabindex="0" aria-label="Abrir el librito de Pu">
+
+        <!-- Página derecha: lo que se lee al abrir -->
+        <div class="page right">
+          <span class="flower fl" aria-hidden="true"></span>
+          <p class="hb">¡Feliz<br>cumpleaños<span id="herName"></span>!</p>
+          <p class="hb-sub">Pu te preparó algo 🎂</p>
+          <span class="flower fl small" aria-hidden="true"></span>
+        </div>
+
+        <!-- Portada que gira (frente y reverso) -->
+        <div class="cover">
+          <div class="face front stitched">
+            <div class="cover-photo"><img src="img/pu3.jpg" alt="Pu durmiendo con la cabeza apoyada en una esquina"></div>
+            <p class="cover-title">Pu</p>
+            <p class="cover-tap">toca para abrir ♡</p>
+          </div>
+          <div class="face back">
+            <figure class="inside-photo">
+              <div class="shot"><img src="img/pu2.jpg" alt="Pu sacando la lengüita"></div>
+              <figcaption class="cap">Pu ♡</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="hero-sub" id="heroSub">psst… Pu te dejó algo ✿</p>
+    <a href="#galeria" class="scroll-hint" id="hint" hidden aria-label="Desliza hacia abajo">
+      <svg class="tail" viewBox="0 0 40 62" width="22" height="34" aria-hidden="true">
+        <!-- cola de gato que ondula -->
+        <path fill="none" stroke="#f0a35a" stroke-width="8" stroke-linecap="round">
+          <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58;M20 4 C 34 15, 6 24, 20 35 S 32 49, 18 58;M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58"/>
+        </path>
+        <path fill="none" stroke="#d9822b" stroke-width="8" stroke-dasharray="3 9" stroke-dashoffset="2">
+          <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58;M20 4 C 34 15, 6 24, 20 35 S 32 49, 18 58;M20 4 C 6 15, 34 24, 20 35 S 8 49, 22 58"/>
+        </path>
+      </svg>
+      <span>desliza</span>
+    </a>
+  </header>
+
+  <main id="content">
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="section">
+    <h2>Colección <em>Pu</em></h2>
+    <p class="lead">Llaveritos de edición limitada. Toca uno para verlo grande.</p>
+
+    <div class="rack">
+      <button class="charm" data-i="0"><img src="img/pu2.jpg" alt="Pu sacando la lengüita" loading="lazy"><span>Pensando en nada (otra vez)</span></button>
+      <button class="charm" data-i="1"><img src="img/pu5.jpg" alt="Pu mirando de muy cerca" loading="lazy"><span>Modo: te estoy viendo</span></button>
+      <button class="charm" data-i="2"><img src="img/pu4.jpg" alt="Pu con una playera de futbol" loading="lazy"><span>Pu, jugador estrella</span></button>
+      <button class="charm" data-i="3"><img src="img/pu6.jpg" alt="Pu sentado en un escritorio rosa" loading="lazy"><span>Supervisando el escritorio</span></button>
+      <button class="charm" data-i="4"><img src="img/pu7.jpg" alt="Pu comiendo su pastel" loading="lazy"><span>Su pastel, sus reglas</span></button>
+      <button class="charm" data-i="5"><img src="img/pu8.jpg" alt="Pu extendiendo la patita" loading="lazy"><span>Dame esa manita</span></button>
+      <button class="charm" data-i="6"><img src="img/pu9.jpg" alt="Pu estirado en el piso" loading="lazy"><span>Estirando, estirando…</span></button>
+      <button class="charm" data-i="7"><img src="img/pu3.jpg" alt="Pu durmiendo" loading="lazy"><span>Siesta oficial</span></button>
+    </div>
+  </section>
+
+  <!-- PATRÓN -->
+  <section class="section">
+    <article class="pattern stitched">
+      <p class="tag">PATRÓN Nº 001</p>
+      <h2>Cómo tejer a Pu</h2>
+      <dl>
+        <dt>Materiales</dt>
+        <dd>Estambre naranja y blanco · 2 ojos verdes enormes · 1 lengüita (opcional, pero aparece sola) · 4 patitas de algodón</dd>
+        <dt>Técnica</dt>
+        <dd>Punto bajo, mucha paciencia y un poco de caos</dd>
+        <dt>Tiempo</dt>
+        <dd>Lo que dura una siesta de Pu. O sea, siempre.</dd>
+        <dt>Dificultad</dt>
+        <dd>Imposible no quererlo ♡</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- PLAYLIST -->
+  <section class="section">
+    <h2>La playlist de <em>Pu</em></h2>
+    <p class="lead" id="moodLead">Dale play. Pu lo aprueba.</p>
+
+    <div class="moods" id="moods" role="tablist" aria-label="Estados de ánimo de Pu"></div>
+
+    <p class="dock-note">El reproductor flota abajo 🎧<br>ábrelo con la flechita para ver todas las canciones.</p>
+  </section>
+
+  <!-- MENSAJE -->
+  <section class="section sky" id="sky">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="label stitched">
+      <p class="msg">Eres tan radiante como una estrellita, por eso Pu y yo no podemos dejar de verte.</p>
+      <p class="sig">— y Pu ✦</p>
+    </div>
+    <p class="fine">Toca el cielo para hacer aparecer estrellitas ✦</p>
+
+    <div class="install" id="install" hidden>
+      <button class="install-btn" id="installBtn" hidden>Guardar a Pu en mi pantalla de inicio 🐾</button>
+      <p class="install-ios" id="installIos" hidden>En iPhone: toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b> 🐾</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer id="foot">hecho a mano, puntada por puntada 🧶</footer>
+
+  <!-- Reproductor flotante -->
+  <div class="dock" id="dock" hidden>
+    <button class="catbtn" id="dockToggle" aria-expanded="false" aria-label="Mostrar u ocultar canciones">
+      <svg viewBox="0 0 60 36" width="66" height="40" aria-hidden="true">
+        <!-- orejas (se levantan al abrir) -->
+        <g class="ear l"><polygon points="7,24 9,2 27,15" fill="#f0a35a" stroke="#c9792f" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,19 13,9 21,15" fill="#ffb8d1"/></g>
+        <g class="ear r"><polygon points="53,24 51,2 33,15" fill="#f0a35a" stroke="#c9792f" stroke-width="1.5" stroke-linejoin="round"/><polygon points="48,19 47,9 39,15" fill="#ffb8d1"/></g>
+        <!-- cabeza (mitad del rostro) -->
+        <path d="M4 36 Q4 11 30 11 Q56 11 56 36 Z" fill="#f0a35a" stroke="#c9792f" stroke-width="1.5"/>
+        <path d="M24 12.5 L25 17 M30 12 L30 17.5 M36 12.5 L35 17" stroke="#c9792f" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="30" cy="36" rx="12" ry="8" fill="#fff"/>
+        <!-- ojos -->
+        <g class="eye l"><ellipse cx="19" cy="26" rx="5" ry="5.5" fill="#d8dc7a"/><ellipse cx="19" cy="26" rx="1.8" ry="4.6" fill="#3b2a2f"/></g>
+        <g class="eye r"><ellipse cx="41" cy="26" rx="5" ry="5.5" fill="#d8dc7a"/><ellipse cx="41" cy="26" rx="1.8" ry="4.6" fill="#3b2a2f"/></g>
+        <polygon points="27,31 33,31 30,34.5" fill="#ff8fb3"/>
+        <path d="M30 34.5 Q27 37 24.5 35.5 M30 34.5 Q33 37 35.5 35.5" fill="none" stroke="#9c6b52" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="dock-head">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>sonando con Pu</span>
+    </div>
+    <div id="spotify"></div>
+    <p class="offnote" id="offnote" hidden>Sin internet 📴 la música vuelve cuando regrese la señal.</p>
+    <p class="loginnote">Para escuchar completo, inicia sesión en Spotify en este navegador.</p>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="nav prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="nav next" id="lbNext" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
