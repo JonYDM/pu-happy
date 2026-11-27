@@ -258,7 +258,8 @@ h2::after{content:" ✿";color:var(--pink-deep);font-size:.6em;vertical-align:.2
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 
 /* ===== Cola del gatito (junto a la cabeza) ===== */
-.cattail{position:absolute;left:-24px;bottom:-6px;overflow:visible;pointer-events:none}
+/* La cola se corta justo en el borde superior del panel (y = 33px del botón), así sale desde atrás */
+.cattail{position:absolute;left:-22px;top:-11px;width:28px;height:44px;overflow:visible;pointer-events:none;clip-path:inset(-14px -14px 0 -14px)}
 
 /* ===== Librito de bienvenida ===== */
 .book-wrap{
