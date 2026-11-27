@@ -44,16 +44,20 @@ function syncOnline() { $("offnote").hidden = navigator.onLine; }
 addEventListener("online", syncOnline); addEventListener("offline", syncOnline);
 syncOnline();
 
-/* ---------- Scroll: bolita de estambre y flores ---------- */
-const yarn = $("yarn");
+/* ---------- Scroll: las flores giran (una vez por fotograma, solo en su capa) ---------- */
+let scrollTick = false;
 addEventListener("scroll", () => {
-  yarn.style.transform = `rotate(${scrollY / 3}deg)`;
-  root.style.setProperty("--scroll", scrollY);
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    $("decor").style.setProperty("--scroll", scrollY);
+    scrollTick = false;
+  });
 }, { passive: true });
 
 /* ---------- Decoración fija: estrellitas y florecitas ---------- */
 const decor = $("decor");
-for (let i = 0; i < 16; i++) {
+for (let i = 0; i < 10; i++) {
   const s = document.createElement("span");
   s.className = "star"; s.textContent = "✦";
   s.style.left = Math.random() * 98 + "%";
@@ -133,7 +137,7 @@ let controller = null;
 let currentMood = 0;
 const uri = i => `spotify:playlist:${MOODS[i].playlist}`;
 
-function setPlaying(on) { document.body.classList.toggle("playing", on); }
+function setPlaying(on) { document.body.classList.toggle("playing", on); if (on) startPulse(); }
 
 function markMood(i) {
   [...moodsEl.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
@@ -196,20 +200,23 @@ setTimeout(() => {
 
 /* ---------- Pulso simulado al ritmo ---------- */
 // Spotify no deja leer el audio (iframe de otro origen), así que el latido es
-// una onda con BPM fijo que solo corre mientras la música está sonando.
-let pulse = 0;
+// una onda con BPM fijo. El bucle solo corre mientras suena, y solo actualiza
+// la capa del fondo (no toda la página).
+const glow = $("glow");
 const period = 60000 / BPM;
-(function tick(t) {
+let pulse = 0, looping = false;
+function tick(t) {
   const playing = document.body.classList.contains("playing");
   const phase = (t % period) / period;
   const beat = playing ? Math.pow(Math.max(0, Math.cos(phase * Math.PI * 2)), 8) : 0;
-  const accent = playing && Math.floor(t / period) % 4 === 0 ? 1 : .75;
+  const accent = Math.floor(t / period) % 4 === 0 ? 1 : .75;
   const target = beat * accent;
   pulse += (target - pulse) * (target > pulse ? .5 : .12);
-  root.style.setProperty("--pulse", pulse.toFixed(3));
-  requestAnimationFrame(tick);
-})(0);
-
+  glow.style.setProperty("--pulse", pulse.toFixed(2));
+  if (playing || pulse > 0.01) requestAnimationFrame(tick);
+  else { looping = false; glow.style.setProperty("--pulse", 0); }
+}
+function startPulse() { if (!looping) { looping = true; requestAnimationFrame(tick); } }
 /* ---------- Lightbox ---------- */
 const charms = [...document.querySelectorAll(".charm")];
 const lb = $("lightbox"), lbImg = $("lbImg"), lbCap = $("lbCap");
@@ -235,7 +242,7 @@ addEventListener("keydown", e => {
 
 /* ---------- Cielo de estrellas (mensaje final) ---------- */
 const sky = $("sky"), stars = $("stars");
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 24; i++) {
   const s = document.createElement("span");
   s.className = "star"; s.textContent = "✦";
   s.style.left = Math.random() * 100 + "%";
@@ -249,3 +256,11 @@ sky.addEventListener("pointerdown", e => {
   if (e.target.closest(".label")) return;
   burst(e.clientX, e.clientY, 6);
 });
+
+/* ---------- Rendimiento: pausar animaciones de lo que no se ve ---------- */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => en.target.classList.toggle("offscreen", !en.isIntersecting));
+  }, { rootMargin: "80px" });
+  document.querySelectorAll(".hero, .section").forEach(el => io.observe(el));
+}
