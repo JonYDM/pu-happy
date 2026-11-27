@@ -1,9 +1,9 @@
-/* Service worker de Pu.
-   - La app (HTML, CSS, JS, fotos, íconos) se guarda al instalar y abre desde caché.
+﻿/* Service worker de Pu.
+   - La app (HTML, CSS, JS, fotos, Ã­conos) se guarda al instalar y abre desde cachÃ©.
    - Se actualiza en segundo plano: sube VERSION cuando cambies algo.
    - Spotify NO se guarda: es un iframe de otro dominio y necesita internet. */
 
-const VERSION = "pu-v1";
+const VERSION = "pu-v2";
 const FONT_CACHE = "pu-fonts-v1";
 
 const PRECACHE = [
@@ -36,7 +36,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Fuentes de Google: caché con actualización en segundo plano
+  // Fuentes de Google: cachÃ© con actualizaciÃ³n en segundo plano
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     e.respondWith(
       caches.open(FONT_CACHE).then(async cache => {
@@ -48,10 +48,10 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Todo lo demás de otro dominio (Spotify, etc.) pasa directo a la red
+  // Todo lo demÃ¡s de otro dominio (Spotify, etc.) pasa directo a la red
   if (url.origin !== self.location.origin) return;
 
-  // Mismo dominio: caché primero, y se refresca en segundo plano
+  // Mismo dominio: cachÃ© primero, y se refresca en segundo plano
   e.respondWith(
     caches.open(VERSION).then(async cache => {
       const hit = await cache.match(req, { ignoreSearch: true });
@@ -62,7 +62,7 @@ self.addEventListener("fetch", e => {
       if (hit) { e.waitUntil(refresh); return hit; }
       const res = await refresh;
       if (res) return res;
-      // Sin red y sin caché: devuelve la página principal si era una navegación
+      // Sin red y sin cachÃ©: devuelve la pÃ¡gina principal si era una navegaciÃ³n
       if (req.mode === "navigate") return cache.match("index.html");
       return new Response("", { status: 504 });
     })

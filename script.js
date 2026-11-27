@@ -152,6 +152,21 @@ if (MOODS.length > 1) {
   markMood(0);
 }
 
+/* ---------- Inicio de sesión en Spotify ---------- */
+// Abre el login de Spotify en otra pestaña. Al volver, se recarga el reproductor
+// para que detecte la sesión (canciones completas y sin el aviso "Obtener Spotify").
+let waitingLogin = false;
+$("loginBtn").addEventListener("click", () => {
+  waitingLogin = true;
+  window.open("https://accounts.spotify.com/login?continue=" + encodeURIComponent("https://open.spotify.com/"), "_blank", "noopener");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !waitingLogin) return;
+  waitingLogin = false;
+  const f = dock.querySelector("iframe");
+  if (f) f.src = f.src;
+});
+
 $("dockToggle").addEventListener("click", e => {
   const open = dock.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", open);
